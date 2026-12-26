@@ -1,0 +1,14 @@
+.stack-work/
+dist/
+dist-*/
+*.hi
+*.o
+*.dyn_hi
+*.dyn_o
+*.hie
+*.prof
+*.eventlog
+.DS_Store
+*~
+.ghc.environment.*
+cabal.project.local*

@@ -1,0 +1,10 @@
+resolver: lts-23.28
+
+nix:
+  pure: false
+
+packages:
+- .
+
+# `PATH` の中の `ghc` を使う:
+system-ghc: true
