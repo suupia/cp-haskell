@@ -41,8 +41,8 @@
 | モジュール | 概要 | 主な関数・型 |
 | --- | --- | --- |
 | `Lib.ModInt` | `mod 998244353` の自動剰余演算型（`Num` / `Fractional`） | `ModInt`, `modVal`, `invMod`, `powMod` |
-| `Lib.Combination` | 階乗・逆元テーブルによる二項係数計算 | `CombiTable`, `newCombiTable`, `nCr` |
-| `Lib.Number` | エラトステネスの篩（奇数のみ最適化）と基数変換 | `primes`, `sieveUA`, `digitsInBase`, `fromDigitsInBase` |
+| `Lib.Combination` | 階乗・逆元テーブルによる二項係数計算・組み合わせ列挙 | `CombiTable`, `newCombiTable`, `nCr`, `combinations`, `comb2` |
+| `Lib.Number` | エラトステネスの篩（奇数のみ最適化）・基数変換・切り上げ除算 | `primes`, `sieveUA`, `digitsInBase`, `fromDigitsInBase`, `divCeil` |
 
 ### DP・グリッド・ユーティリティ
 

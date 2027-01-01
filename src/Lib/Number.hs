@@ -43,3 +43,11 @@ digitsInBase base n = go n []
 -- | Convert a list of digits in a given base (most significant digit first) into a number
 fromDigitsInBase :: (Foldable t, Num a) => a -> t a -> a
 fromDigitsInBase base = foldl' (\acc i -> acc * base + i) 0
+
+-- | 切り上げ除算 ceil(a / b)
+-- b /= 0 を前提とし、負数や大きな値でもオーバーフローせずに計算する
+divCeil :: (Integral a) => a -> a -> a
+divCeil a b =
+  let (q, r) = a `divMod` b
+   in if r == 0 then q else q + 1
+{-# INLINE divCeil #-}

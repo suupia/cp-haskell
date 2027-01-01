@@ -33,3 +33,31 @@ nCr table n r
           invactR = inv table VU.! r
           invactNR = inv table VU.! (n - r)
       in (factN * ((invactR * invactNR) `mod` modVal)) `mod` modVal
+
+-- | リストから n 個を選ぶ組み合わせを全列挙する
+combinations :: Int -> [a] -> [[a]]
+combinations _ [] = []
+combinations n as@(_ : xs)
+  | n == 0 = [[]]
+  | n == 1 = map pure as
+  | n == l = pure as
+  | n > l = []
+  | otherwise = run (l - 1) (n - 1) as $ combinations (n - 1) xs
+  where
+    l = length as
+
+    run :: Int -> Int -> [a] -> [[a]] -> [[a]]
+    run m k ys cs
+      | m == k = map (ys ++) cs
+      | otherwise = case take (m - k + 1) ys of
+          (q : qs) -> do
+            let dc = product [(m - k + 1) .. (m - 1)] `div` product [1 .. (k - 1)]
+            map (q :) cs ++ run (m - 1) k qs (drop dc cs)
+          [] -> error "Invalid Case"
+
+-- | リストから 2 個を選ぶ組み合わせをタプルのリストとして全列挙する
+comb2 :: [a] -> [(a, a)]
+comb2 = map f . combinations 2
+  where
+    f [a, b] = (a, b)
+    f _ = error "assert"
